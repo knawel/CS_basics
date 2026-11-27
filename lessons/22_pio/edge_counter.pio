@@ -1,0 +1,28 @@
+;
+; edge_counter.pio: count rising edges on a pin. A frequency counter in 3 instructions.
+;
+; X starts at 0xFFFFFFFF and is DECREMENTED on every rising edge (PIO can only count down).
+; The CPU reads it by forcing "mov isr, ~x" + "push" onto the state machine with
+; pio_sm_exec (see main.c), without stopping the counting.
+;
+.program edge_counter
+.wrap_target
+top:
+    wait 0 pin 0              ; wait for low...
+    wait 1 pin 0              ; ...then high = one rising edge
+    jmp x-- top               ; x--. Taken or not, we end up at `top` (why? .wrap)
+.wrap
+
+% c-sdk {
+static inline void edge_counter_program_init(PIO pio, uint sm, uint offset, uint pin)
+{
+    pio_sm_config c = edge_counter_program_get_default_config(offset);
+    sm_config_set_in_pins(&c, pin);                  /* "pin 0" in WAIT = this pin */
+    sm_config_set_in_shift(&c, false, false, 32);
+    pio_gpio_init(pio, pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, false);
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_exec(pio, sm, pio_encode_mov_not(pio_x, pio_null));   /* x = ~0 */
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}

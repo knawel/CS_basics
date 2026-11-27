@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "lesson: make",
+      "type": "shell",
+      "command": "make",
+      "options": { "cwd": "${fileDirname}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "lesson: make test",
+      "type": "shell",
+      "command": "make test",
+      "options": { "cwd": "${fileDirname}" },
+      "group": "test",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "lesson: make flash",
+      "type": "shell",
+      "command": "make flash",
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "lesson: make disasm",
+      "type": "shell",
+      "command": "make disasm && code build/app.dis",
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": []
+    }
+  ]
+}

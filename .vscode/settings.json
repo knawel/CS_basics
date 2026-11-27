@@ -1,0 +1,9 @@
+{
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": ["--query-driver=**/arm-none-eabi-*,**/riscv*-elf-*,**/xtensa-*"],
+  "files.associations": { "*.S": "arm", "*.ld": "linkerscript", "*.pio": "asm" },
+  "editor.rulers": [100],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "cmake.sourceDirectory": "/Users/dima/Documents/Docs/git_projects/CS_basics/lessons/20_sdk_tour"
+}

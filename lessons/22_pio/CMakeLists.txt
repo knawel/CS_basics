@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.13)
+set(PICO_BOARD pico2 CACHE STRING "Board type")
+include(../common/pico_setup.cmake)
+include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(pio_lesson C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+
+add_executable(app main.c)
+# pioasm assembles each .pio file into a C header: build/hc595.pio.h etc. Read the generated header!
+pico_generate_pio_header(app ${CMAKE_CURRENT_LIST_DIR}/hc595.pio)
+pico_generate_pio_header(app ${CMAKE_CURRENT_LIST_DIR}/edge_counter.pio)
+target_compile_options(app PRIVATE -Wall -Wextra)
+target_link_libraries(app pico_stdlib hardware_pio hardware_pwm)
+pico_enable_stdio_uart(app 1)
+pico_add_extra_outputs(app)

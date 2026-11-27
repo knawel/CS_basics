@@ -1,0 +1,37 @@
+{
+  // Bare-metal debugging (Phase 2). Open any file of the lesson, then F5.
+  // Needs: Pico running debugprobe firmware wired to the Pico 2 (see lessons/12_swd_debug).
+  // If Cortex-Debug can't find openocd, set "cortex-debug.openocdPath" in your USER settings,
+  // e.g. ~/.pico-sdk/openocd/0.12.0+dev/openocd
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Pico 2 bare metal (debugprobe)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${fileDirname}",
+      "executable": "${fileDirname}/build/app.elf",
+      "gdbPath": "arm-none-eabi-gdb",
+      "configFiles": ["interface/cmsis-dap.cfg", "target/rp2350.cfg"],
+      "searchDir": ["${env:OPENOCD_SCRIPTS}"],
+      "openOCDLaunchCommands": ["adapter speed 5000"],
+      "svdFile": "${env:PICO_SDK_PATH}/src/rp2350/hardware_regs/RP2350.svd",
+      "runToEntryPoint": "main",
+      "showDevDebugOutput": "none"
+    },
+    {
+      "name": "Pico 2 bare metal: attach (no reload)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "openocd",
+      "cwd": "${fileDirname}",
+      "executable": "${fileDirname}/build/app.elf",
+      "gdbPath": "arm-none-eabi-gdb",
+      "configFiles": ["interface/cmsis-dap.cfg", "target/rp2350.cfg"],
+      "searchDir": ["${env:OPENOCD_SCRIPTS}"],
+      "openOCDLaunchCommands": ["adapter speed 5000"],
+      "svdFile": "${env:PICO_SDK_PATH}/src/rp2350/hardware_regs/RP2350.svd"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+;
+; hc595.pio: a 74HC595 driver in PIO assembly. YOU write the program.
+;
+; Pin mapping (configured from C in hc595_program_init below):
+;   OUT  pin base     → SER    (GP19)   "out pins, 1" puts the next data bit here
+;   SIDE-SET pin      → SRCLK  (GP18)   every instruction can set it with "side 0/1"
+;   SET  pin base     → RCLK   (GP17)   "set pins, 1"
+;
+; Protocol with the CPU: each 32-bit word in the TX FIFO is one frame. The bits
+; to send are left-aligned (MSB first), and the number of bits is n_chips * 8.
+; The C side stores (bits - 1) in register Y at start-up (see init), so the
+; program can reload its loop counter from Y.
+;
+; PIO has only 9 instructions: JMP WAIT IN OUT PUSH PULL MOV IRQ SET.
+; Datasheet: RP2350 "PIO" chapter → "Instruction Set".
+;
+.program hc595
+.side_set 1                   ; 1 side-set bit (SRCLK). Every instruction must say "side 0" or "side 1".
+
+.wrap_target
+    pull block          side 0    ; wait for a frame from the CPU → OSR
+    mov x, y            side 0    ; x = bits - 1  (loop counter)
+bitloop:
+    ; TODO: two instructions:
+    ;   1) shift 1 bit from the OSR to the SER pin, with SRCLK low
+    ;   2) raise SRCLK (the 595 samples here), and jump back to bitloop while x-- != 0
+    ; TODO: latch: RCLK high, then low (with SRCLK low)
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+/* Runs on the CPU: configure state machine `sm` of `pio` to run the program at `offset`. */
+static inline void hc595_program_init(PIO pio, uint sm, uint offset, uint pin_ser, uint pin_srclk,
+                                      uint pin_rclk, uint n_bits, float clk_hz)
+{
+    pio_sm_config c = hc595_program_get_default_config(offset);
+    sm_config_set_out_pins(&c, pin_ser, 1);
+    sm_config_set_sideset_pins(&c, pin_srclk);
+    sm_config_set_set_pins(&c, pin_rclk, 1);
+    sm_config_set_out_shift(&c, false, false, 32);   /* shift LEFT = MSB first; no autopull */
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);   /* 8-deep TX FIFO */
+    /* Each bit takes 2 PIO cycles: SRCLK = PIO clock / 2. */
+    sm_config_set_clkdiv(&c, (float)clock_get_hz(clk_sys) / (2.0f * clk_hz));
+
+    pio_gpio_init(pio, pin_ser);
+    pio_gpio_init(pio, pin_srclk);
+    pio_gpio_init(pio, pin_rclk);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_ser, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_srclk, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_rclk, 1, true);
+
+    pio_sm_init(pio, sm, offset, &c);
+    /* Preload Y = n_bits - 1 by executing instructions directly on the state machine. */
+    pio_sm_put_blocking(pio, sm, n_bits - 1);
+    pio_sm_exec(pio, sm, pio_encode_pull(false, true));
+    pio_sm_exec(pio, sm, pio_encode_mov(pio_y, pio_osr));
+    pio_sm_set_enabled(pio, sm, true);
+}
+
+/* Send one frame. For 1 chip: hc595_pio_put(pio, sm, byte << 24). */
+static inline void hc595_pio_put(PIO pio, uint sm, uint32_t left_aligned_bits)
+{
+    pio_sm_put_blocking(pio, sm, left_aligned_bits);
+}
+%}

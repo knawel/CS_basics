@@ -1,1 +1,36 @@
-.vscode
+# OS / editor
+.DS_Store
+*.swp
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Build outputs
+build/
+*.o
+*.d
+*.a
+*.elf
+*.bin
+*.uf2
+*.map
+*.hex
+*.dis
+*.out
+a.out
+
+# Host lesson executables (built into build/, but just in case)
+/lessons/0[1-5]_*/bin/
+
+# ESP-IDF
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# clangd
+.cache/
+compile_commands.json
