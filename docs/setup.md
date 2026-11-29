@@ -88,8 +88,8 @@ project, choose an RP2350 board and select RISC-V. Or on Linux:
 
 - **macOS:** install it natively with the ESP-IDF VS Code extension (*Configure
   ESP-IDF Extension* → Express → v5.x). Docker Desktop on macOS **cannot pass
-  USB serial devices** into a container, so the devcontainers in `00_warmup`
-  can build there but can't flash.
+  USB serial devices** into a container, so an ESP-IDF devcontainer can
+  build there but can't flash.
 - **Linux:** native install or the devcontainer (`--privileged` gives it USB access).
 
 Use it in a terminal:

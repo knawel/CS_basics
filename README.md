@@ -13,7 +13,7 @@ with a `README.md` (theory, tasks, questions) and starter code containing
 ## Roadmap
 
 ```
- Phase 0  Warm-up (ESP-IDF)        ✅ done: hello, .c/.h split, pointers
+ Phase 0  C basics (laptop)        types · printf · arrays · strings · pointers · .c/.h · tests
     │
  Phase 1  C on your laptop          memory · structs · bits · build pipeline · ring buffer
     │     (fast feedback, sanitizers, unit tests)
@@ -30,7 +30,7 @@ with a `README.md` (theory, tasks, questions) and starter code containing
 ```
 
 Why this order:
-- **Phase 1 runs on the laptop.** You make memory bugs where AddressSanitizer catches them in a second, not on a board where they become a silent hang.
+- **Phases 0 and 1 run on the laptop.** You make memory bugs where AddressSanitizer catches them in a second, not on a board where they become a silent hang.
 - **Phase 2 has no SDK.** You build the startup code, linker script and register access yourself, so nothing is hidden.
 - **Phase 3 brings in the SDK,** now as a convenience rather than magic. Drivers are designed against interfaces and unit-tested on the host before touching hardware.
 - **Phase 4 adds an RTOS.** You'll know what it gives you, because you did without it in Phase 2.
@@ -43,7 +43,8 @@ Legend: 🧑‍💻 = you write most of the code · 🧩 = fill in the gaps · �
 
 | # | Lesson | Board | Style | Key ideas |
 |---|---|---|---|---|
-| 00 | [warmup](lessons/00_warmup/) | ESP32 | ✅ | ESP-IDF, `.c`/`.h`, pointers |
+| **Phase 0: C from scratch** |||||
+| 00 | [C basics](lessons/00_c_basics/) | host | 🧩 🧑‍💻 | Python → C: compiling, warnings, integer types, arrays, strings, pass-by-value, pointers, `.c`/`.h` |
 | **Phase 1: C on the host** |||||
 | 01 | [memory](lessons/01_memory/) | host | 🧩 | stack/heap/static, dangling pointers, ASan |
 | 02 | [structs](lessons/02_structs/) | host | 🧩 | padding, `offsetof`, by-value vs pointer, function pointers, sorting |
@@ -88,7 +89,7 @@ Shared code lives in:
 
 ## Progress
 
-- [x] 00 warmup
+- [ ] 00 C basics
 - [ ] 01 memory
 - [ ] 02 structs
 - [ ] 03 bits

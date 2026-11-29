@@ -51,8 +51,8 @@ README.md            roadmap + progress checklist (update when a lesson is finis
 AGENTS.md            this file (CLAUDE.md imports it)
 docs/                setup, hardware inventory, datasheet index, cheatsheets
 lessons/
-  00_warmup/         finished ESP-IDF projects (days 1-3). Leave as is.
-  01-05              Phase 1: host C (Makefile + cc, tests via common/test.h)
+  00_c_basics/       Phase 0: C from scratch for a Python developer (host, same build as Phase 1)
+  00-05              Phase 0-1: host C (Makefile + cc, tests via common/test.h)
   10-15              Phase 2: bare-metal RP2350, NO Pico SDK, arm-none-eabi-gcc + Make
                      (10 is standalone; 11-14 build via common/rp2350/rp2350.mk against the
                      owner's own startup/linker/gpio files in common/rp2350/)
@@ -85,7 +85,7 @@ lessons/
 
 ## Lesson status (keep this up to date)
 
-- Lessons 01–14 and 20–24 have full scaffolds. Each was checked against a private reference
+- Lessons 00–14 and 20–24 have full scaffolds. Each was checked against a private reference
   solution (not committed): host tests pass with it, and firmware builds with arm-none-eabi-gcc 15.2
   and Pico SDK 2.3.1. **They have not been run on real hardware yet.** If the owner reports a
   hardware behaviour that contradicts a README, trust the hardware and fix the README.
@@ -111,7 +111,7 @@ When a lesson needs more scaffolding, follow the established pattern:
 
 | Phase | Command (inside the lesson folder) |
 |---|---|
-| 1 (host) | `make`, `make test`, `make asan` |
+| 0-1 (host) | `make`, `make test`, `make asan` |
 | 2 (bare metal) | `make`, `make flash` (picotool, BOOTSEL mode), `make disasm`, `make size` |
 | 3 (Pico SDK) | `cmake -B build -G Ninja && ninja -C build` (`common/pico_setup.cmake` finds `~/.pico-sdk`; `-DPICO_BOARD=pico` for the RP2040) |
 | drivers | `make -C lessons/drivers test` (host, with fake chips in `drivers/test/`) |

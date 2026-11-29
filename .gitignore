@@ -23,7 +23,8 @@ build/
 a.out
 
 # Host lesson executables (built into build/, but just in case)
-/lessons/0[1-5]_*/bin/
+/lessons/0[0-5]_*/bin/
+/lessons/00_c_basics/hello
 
 # ESP-IDF
 sdkconfig
