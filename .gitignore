@@ -22,9 +22,16 @@ build/
 *.out
 a.out
 
-# Host lesson executables (built into build/, but just in case)
-/lessons/0[0-5]_*/bin/
-/lessons/00_c_basics/hello
+# Executables built by hand in a lesson folder (e.g. `cc types.c -o types`).
+# On macOS/Linux they have no extension, so: ignore every extensionless file
+# under lessons/, then re-allow directories and the few such files we track.
+/lessons/**/*
+!/lessons/**/*.*
+!/lessons/**/
+!/lessons/**/Makefile
+!/lessons/**/Dockerfile
+!/lessons/**/Kconfig*
+!/lessons/**/LICENSE
 
 # ESP-IDF
 sdkconfig
