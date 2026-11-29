@@ -15,10 +15,10 @@ int main(void)
 {
     const char *board = "pico2";
     int temperature = -5;           /* degrees C */
-    unsigned int threshold = 10;    /* "below this, it's cold" */
+    int threshold = 10;    /* "below this, it's cold" */
 
     printf("Hello from %s!\n", board);
-    printf("'%s' has %d letters\n", board, strlen(board));
+    printf("'%s' has %lu letters\n", board, strlen(board));
 
     if (temperature < threshold) {
         printf("%d C is cold\n", temperature);
