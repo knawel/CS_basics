@@ -1,9 +1,7 @@
 /*
  * pointers.c: names, values, and addresses.
  *
- * Python: `a = b` makes two names for ONE object. Calling f(x) hands f a
- * reference to the same object.
- * C: every variable is its own box of bytes at its own address. `a = b` copies
+ * In C, every variable is its own box of bytes at its own address. `a = b` copies
  * the bytes. Calling f(x) copies x into f's own box. If you want f to change
  * YOUR box, you have to give it the box's address: a pointer.
  *
@@ -25,10 +23,12 @@ static void broken_swap(int a, int b)
 static void swap(int *a, int *b)
 {
     /* TODO(3): swap the two ints that a and b point to. Three lines. */
-    (void)a; (void)b;
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
 }
 
-/* Looks like it takes an array. It doesn't. See Question 6. */
+/* Looks like it takes an array. It doesn't. See Question 5. */
 static void how_big(int xs[])
 {
     printf("  inside how_big: sizeof xs = %zu\n", sizeof xs);

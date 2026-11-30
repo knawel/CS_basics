@@ -30,9 +30,12 @@ a different memory map, a different bus and a "GPIO matrix". Measure the cost of
 
 ## Questions
 
+Short answers in `NOTES.md`: a line or two each, bullets are fine.
+⭐ = core. The others are optional; do them if they're interesting.
+
 1. Why does the ESP32 need `IRAM_ATTR` for interrupt handlers that must run while flash is being written?
-2. W1TS/W1TC vs read-modify-write: same reasoning as the RP2350's atomic aliases (lesson 10 Q6)?
-3. Where is `app_main` called from? What task is it running in, with how much stack?
+2. ⭐ W1TS/W1TC vs read-modify-write: same reasoning as the RP2350's atomic aliases (lesson 10 Q6)?
+3. ⭐ Where is `app_main` called from? What task is it running in, with how much stack?
 4. Why might the first measurement be slower than later ones? (Cache, again.)
 
 ## Stretch

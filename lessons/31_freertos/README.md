@@ -30,11 +30,14 @@ and a **scheduler** switching between them. Learn what that buys you and what it
 
 ## Questions
 
-1. Compare this design with your lesson-14 superloop with interrupts: what got easier, and what new kinds of bugs appeared?
+Short answers in `NOTES.md`: a line or two each, bullets are fine.
+⭐ = core. The others are optional; do them if they're interesting.
+
+1. ⭐ Compare this design with your lesson-14 superloop with interrupts: what got easier, and what new kinds of bugs appeared?
 2. Why is `printf` from several tasks a problem? Is the ESP-IDF `printf` thread-safe on its own (look it up)? Then why does the output still get mixed up?
-3. `vTaskDelay(50)` vs `vTaskDelayUntil(&last, 50)` in the sensor task: what drifts?
+3. ⭐ `vTaskDelay(50)` vs `vTaskDelayUntil(&last, 50)` in the sensor task: what drifts?
 4. What does `configASSERT` do, and what happens on stack overflow (`CONFIG_FREERTOS_CHECK_STACKOVERFLOW`)?
-5. Why must you never call a blocking FreeRTOS API from an ISR? What are the `...FromISR` variants for?
+5. ⭐ Why must you never call a blocking FreeRTOS API from an ISR? What are the `...FromISR` variants for?
 
 ## Stretch
 

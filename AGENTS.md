@@ -5,8 +5,9 @@ working in this repository.
 
 ## What this repo is
 
-A **learning repository**, not a product. The owner is a Python developer
-learning C, embedded systems and bare-metal programming through numbered lessons
+A **learning repository**, not a product. The owner is an experienced
+programmer (background: Python) learning C, embedded systems and bare-metal
+programming through numbered lessons
 in `lessons/`. The course roadmap and progress checklist are in `README.md`.
 
 **The goal is the owner's understanding, not working code.** A lesson that you
@@ -27,7 +28,12 @@ complete for them has zero value.
 5. **Ask them to predict before running.** "What do you expect this to print?"
    is a great prompt.
 6. If the owner's `NOTES.md` answers are wrong or vague, say so kindly and
-   precisely.
+   precisely. "Review my NOTES for lesson NN" means: check every answer and
+   prediction, say what's right, and explain what's wrong without rewriting
+   the answer for them.
+7. Don't frame explanations around Python. A Python comparison is fine when it
+   exposes a real C trap (floor vs truncating division, bigints vs wrap-around),
+   but the course is about C and hardware, not about translating Python.
 
 ## Hardware facts: never guess
 
@@ -51,7 +57,7 @@ README.md            roadmap + progress checklist (update when a lesson is finis
 AGENTS.md            this file (CLAUDE.md imports it)
 docs/                setup, hardware inventory, datasheet index, cheatsheets
 lessons/
-  00_c_basics/       Phase 0: C from scratch for a Python developer (host, same build as Phase 1)
+  00_c_basics/       Phase 0: C from scratch (host, same build as Phase 1)
   00-05              Phase 0-1: host C (Makefile + cc, tests via common/test.h)
   10-15              Phase 2: bare-metal RP2350, NO Pico SDK, arm-none-eabi-gcc + Make
                      (10 is standalone; 11-14 build via common/rp2350/rp2350.mk against the
@@ -106,6 +112,11 @@ When a lesson needs more scaffolding, follow the established pattern:
 4. Vary the amount of help: some lessons give most of the code with small
    gaps; others give only an API header and tests.
 5. Add a `compile_flags.txt` so clangd works in VS Code.
+6. Add a `NOTES.md` template: prediction tables or stubs for tasks that ask the
+   owner to write something down, then every question with an empty `- ` answer
+   line. Mark 2–4 questions per lesson as ⭐ core; the rest are optional. Writing
+   should stay short (a line or two per answer). Ask for a prediction or an
+   explanation only where it teaches something the task doesn't already show.
 
 ## Building
 

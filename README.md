@@ -1,6 +1,6 @@
-# CS Basics: From Python to Bare Metal
+# CS Basics: From C to Bare Metal
 
-A self-paced course that goes from "I write Python" to "I know what every byte
+A self-paced course that goes from "I can program" to "I know what every byte
 on the microcontroller is doing". Each lesson is a small, self-contained folder
 with a `README.md` (theory, tasks, questions) and starter code containing
 `TODO`s for **you** to write.
@@ -44,7 +44,7 @@ Legend: 🧑‍💻 = you write most of the code · 🧩 = fill in the gaps · �
 | # | Lesson | Board | Style | Key ideas |
 |---|---|---|---|---|
 | **Phase 0: C from scratch** |||||
-| 00 | [C basics](lessons/00_c_basics/) | host | 🧩 🧑‍💻 | Python → C: compiling, warnings, integer types, arrays, strings, pass-by-value, pointers, `.c`/`.h` |
+| 00 | [C basics](lessons/00_c_basics/) | host | 🧩 🧑‍💻 | compiling, warnings, integer types, arrays, strings, pass-by-value, pointers, `.c`/`.h` |
 | **Phase 1: C on the host** |||||
 | 01 | [memory](lessons/01_memory/) | host | 🧩 | stack/heap/static, dangling pointers, ASan |
 | 02 | [structs](lessons/02_structs/) | host | 🧩 | padding, `offsetof`, by-value vs pointer, function pointers, sorting |
@@ -83,9 +83,10 @@ Shared code lives in:
 1. Read the lesson `README.md`. Each one has **Goal → Background → Tasks → Questions → Stretch**.
 2. Find the `TODO`s: `grep -rn TODO lessons/NN_*`.
 3. Build or test with `make` (each lesson's README says which targets exist).
-4. Answer the **Questions** in a `NOTES.md` file in the lesson folder. Writing the answer down is where the learning sticks.
+4. Fill in the lesson's `NOTES.md` template: predictions (before you run things) and short answers to the **Questions**. A line or two each is enough. ⭐ marks the core questions; the rest are optional. Writing a prediction down and then seeing it fail is where most of the learning happens.
 5. Stuck? Open the `<details>` hints in the README one at a time, or ask the AI tutor (see [`AGENTS.md`](AGENTS.md)) for *a hint, not a solution*.
-6. Tick the lesson off below and commit.
+6. When you're done, ask the AI tutor to "review my NOTES for lesson NN": it checks your answers and points out what's wrong or vague.
+7. Tick the lesson off below and commit.
 
 ## Progress
 

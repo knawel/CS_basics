@@ -27,9 +27,9 @@ On the Pico 2 (Phase 2) you'll lay this map out **yourself** in a linker
 script: `.text` and `.rodata` in flash at `0x10000000`, `.data`/`.bss`/heap/stack
 in SRAM at `0x20000000`. Today you see it from the outside.
 
-The key Python → C shift: **a pointer is just a number**. Nothing stops you
-from keeping it after the memory it points to is gone. Python's garbage
-collector and bounds checks are gone too, so a bug doesn't crash right away.
+The key idea: **a pointer is just a number**. Nothing stops you
+from keeping it after the memory it points to is gone. There's no garbage
+collector and no bounds checking, so a bug doesn't crash right away.
 It shows up later, somewhere else.
 
 Read: *K&R* ch. 5, or *Modern C* (Gustedt, free PDF) ch. 6, 12, 13.
@@ -58,15 +58,18 @@ For each bug 1–5, run it plain and under `make asan P=bugs ARGS=n`. Record the
 On macOS, LeakSanitizer isn't supported by Apple clang. Use
 `leaks --atExit -- ./build/bugs 3`.
 
-## Questions (answer in `NOTES.md`)
+## Questions
 
-1. Why is `global_zero` in `.bss` and not `.data`? What would it cost in flash on a microcontroller if it were in `.data`?
-2. `literal` is a pointer to `"hello"`. Where does the pointer live, and where do the characters live? What happens if you do `((char *)literal)[0] = 'J'`?
+Short answers in `NOTES.md`: a line or two each, bullets are fine.
+⭐ = core. The others are optional; do them if they're interesting.
+
+1. ⭐ Why is `global_zero` in `.bss` and not `.data`? What would it cost in flash on a microcontroller if it were in `.data`?
+2. ⭐ `literal` is a pointer to `"hello"`. Where does the pointer live, and where do the characters live? What happens if you do `((char *)literal)[0] = 'J'`?
 3. Why does ISO C forbid converting a function pointer to `void *`? (Hint: think of chips with separate code and data address spaces, like AVR.)
 4. Your stack frame for `deeper()` is larger than one `int`. What else is in it?
-5. In `dangling.c`, why did `innocent_bystander()` change the output?
+5. ⭐ In `dangling.c`, why did `innocent_bystander()` change the output?
 6. In `test_static`, what does `a` point to after the second call? Name a real-world bug this pattern causes (hint: two tasks, or an interrupt).
-7. For each option A/B/C in `fixed.c`, give one situation where it's the right choice on a **microcontroller with 520 KB RAM and no OS**.
+7. ⭐ For each option A/B/C in `fixed.c`, give one situation where it's the right choice on a **microcontroller with 520 KB RAM and no OS**.
 8. Bug 5 printed *something*. Why is "it printed a negative number" still a wrong mental model?
 
 ## Stretch

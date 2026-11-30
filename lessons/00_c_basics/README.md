@@ -1,10 +1,10 @@
-# 00: C basics for a Python developer
+# 00: C basics
 
 ## Goal
 
 Write, compile and test small C programs on your laptop without looking things
 up every few lines. Know the handful of places where C **silently does
-something different from Python**: integer types, division, signedness,
+something you might not expect**: integer types, division, signedness,
 arrays, strings, and passing arguments. Lesson 01 assumes all of this.
 
 No board today. A microcontroller adds a flashing step and takes away your
@@ -13,23 +13,23 @@ the sanitizers can explain them.
 
 ## Background
 
-### Python → C, the short version
+### Where C surprises you
 
-| Python | C | Why it matters on a microcontroller |
+| You might expect | C actually does | Why it matters on a microcontroller |
 |---|---|---|
-| `python script.py` runs the source | `cc file.c -o prog` makes a native binary, then `./prog` runs it | The chip only runs machine code. No interpreter fits in 520 KB. |
-| Types live on objects, checked at run time | Types live on **variables**, fixed at compile time | The compiler knows the size of every value and lays out the memory for you. |
-| `int` grows as needed | `int` is a fixed number of bits (usually 32) | Overflow wraps or is **undefined**. Registers are 32 bits. |
-| `7 // -2 == -4` (floor) | `7 / -2 == -3` (truncates towards 0) | Off-by-one in every negative calculation. |
-| `len(xs)` | An array doesn't know its length. You pass `n` next to it. | There's no object header, just bytes. |
-| `xs[10]` → `IndexError` | `xs[10]` reads whatever is there | No exception. A bug here corrupts memory somewhere else. |
-| `str` is immutable, knows its length | `char` array ending in `'\0'` | `strlen` walks the bytes until it finds the 0. |
-| `a = b` → two names, one object | `a = b` copies the bytes | Each variable is its own box at its own address. |
-| `f(x)` passes a reference | `f(x)` passes a **copy** | To let `f` change your variable, pass its address: `f(&x)`. |
-| `return q, r` | Return one value. Others go out through pointers. | `void divmod(int a, int b, int *q, int *r)` |
-| `raise` / `try` | Return an error code or `bool` | No exceptions in embedded C. |
-| `import foo` | `#include "foo.h"` **pastes text**. The linker joins `.c` files. | Lesson 04 takes this apart step by step. |
-| `print(f"{x}")` | `printf("%d\n", x)`. You must match the format to the type. | A wrong `%` is undefined behaviour. `-Wall` catches it. |
+| You run the source file | `cc file.c -o prog` makes a native binary, then `./prog` runs it | The chip only runs machine code. No interpreter fits in 520 KB. |
+| Values carry their type at run time | Types belong to **variables** and are fixed at compile time | The compiler knows the size of every value and lays out the memory for you. |
+| Integers grow as needed | `int` is a fixed number of bits (usually 32) | Overflow wraps or is **undefined**. Registers are 32 bits. |
+| `-7 / 2` rounds down to `-4` | `-7 / 2 == -3` (truncates towards 0) | Off-by-one in every negative calculation. |
+| A list knows its length | An array doesn't. You pass `n` next to it. | There's no object header, just bytes. |
+| `xs[10]` out of range is an error | `xs[10]` reads whatever is there | No exception. A bug here corrupts memory somewhere else. |
+| Strings know their length | A string is a `char` array ending in `'\0'` | `strlen` walks the bytes until it finds the 0. |
+| `a = b` gives two names for one object | `a = b` copies the bytes | Each variable is its own box at its own address. |
+| `f(x)` can change the object `x` refers to | `f(x)` gets a **copy** | To let `f` change your variable, pass its address: `f(&x)`. |
+| Return several values | Return one value. Others go out through pointers. | `void divmod(int a, int b, int *q, int *r)` |
+| Errors are exceptions | Return an error code or `bool` | No exceptions in embedded C. |
+| `import` loads a module | `#include "foo.h"` **pastes text**. The linker joins `.c` files. | Lesson 04 takes this apart step by step. |
+| Format strings check their arguments | `printf("%d\n", x)`: you must match the format to the type | A wrong `%` is undefined behaviour. `-Wall` catches it. |
 
 ### Format specifiers you'll use all the time
 
@@ -46,7 +46,7 @@ the sanitizers can explain them.
 
 ### Warnings are your type checker
 
-Python has `mypy` and linters. C has compiler warnings. **Always** build with
+In C, compiler warnings are your type checker and linter. **Always** build with
 `-Wall -Wextra`. The Makefile does this for you. A program that "works" but
 prints warnings is a bug that hasn't happened yet.
 
@@ -66,25 +66,26 @@ AddressSanitizer + UndefinedBehaviorSanitizer and runs the program.
 2. Build it again with `cc -Wall -Wextra hello.c -o hello`. Read each warning
    out loud: file, line, column, what it says.
 3. Fix both bugs. Result: **zero warnings** with `-Wall -Wextra`, and the
-   output is correct. Explain the temperature bug in `NOTES.md` in one sentence.
+   output is correct. (Question 2 asks you to explain the comparison bug.)
 4. Run `./hello; echo $?`. Where does that number come from? Change it and run again.
 5. Delete the `hello` binary (`rm hello`). From now on use `make`.
 
 ### 2. Numbers are bits (`types.c`) 📖🧩
-1. Before you run anything, copy this table into `NOTES.md` and fill in your
-   predictions. Then run `make run P=types` and add a column with what actually printed.
+1. Before you run anything, fill in the **predict** column of this table in
+   `NOTES.md`. Then run `make run P=types` and fill in what actually printed.
+   A wrong prediction is the useful part: write one line on why for each miss.
 
-   | Expression | Python says | You predict C says | C actually says |
-   |---|---|---|---|
-   | `7 / 2` | `3` (with `//`) | | |
-   | `-7 / 2` | `-4` (with `//`) | | |
-   | `-7 % 2` | `1` | | |
-   | `uint8_t 250 + 10` | `260` | | |
-   | `0u - 1` | `-1` | | |
-   | `INT_MAX + 1` | `2147483648` | | |
-   | `'A' + 1` | `TypeError` | | |
-   | `-1 < 1u` | `True` | | |
-   | `(int)-3.99` | `-3` | | |
+   | Expression | You predict | C prints |
+   |---|---|---|
+   | `7 / 2` | | |
+   | `-7 / 2` | | |
+   | `-7 % 2` | | |
+   | `uint8_t 250 + 10` | | |
+   | `0u - 1` | | |
+   | `INT_MAX + 1` | | |
+   | `'A' + 1` | | |
+   | `-1 < 1u` | | |
+   | `(int)-3.99` | | |
 
 2. `TODO(2)`: add the missing `SHOW_SIZE` lines. Predict every size first.
 3. `make asan P=types`. One line produces a `runtime error`. Which one, and
@@ -92,52 +93,54 @@ AddressSanitizer + UndefinedBehaviorSanitizer and runs the program.
 
 ### 3. Values and addresses (`pointers.c`) 🧩
 1. Predict what `broken_swap` prints and what `a`/`b` are after it. Then run
-   `make run P=pointers`.
+   `make run P=pointers`. Compare the address of `a` inside `broken_swap` with
+   the one in `main`. What does that tell you about how arguments are passed?
 2. `TODO(3)`: implement `swap`. The `after swap:` line must show `a=2 b=1`.
 3. Look at the addresses of `xs[0]`…`xs[3]`. How far apart are they? Why
    exactly that far?
-4. The compiler printed a warning for `how_big`. Read it. It answers Question 6.
+4. The compiler printed a warning for `how_big`. Read it. It answers Question 5.
 
-### 4. Python built-ins in C (`pyish.c`) 🧑‍💻
-The interface is in `pyish.h` and the tests in `test_pyish.c`. **Read both
-first.** Implement `TODO(4a)`–`TODO(4g)` in `pyish.c` one at a time.
-Result: `make test` passes, then `make asan && ./build/asan/test_pyish`
+### 4. A tiny library (`minilib.c`) 🧑‍💻
+The interface is in `minilib.h` and the tests in `test_minilib.c`. **Read both
+first.** Implement `TODO(4a)`–`TODO(4g)` in `minilib.c` one at a time.
+Result: `make test` passes, then `make asan && ./build/asan/test_minilib`
 reports nothing.
 
-Suggested order: `py_sum` → `py_len` → `py_count` → `py_argmax` →
-`py_reverse` → `py_divmod` → `py_parse_uint`.
+Suggested order: `mini_sum` → `mini_len` → `mini_count` → `mini_argmax` →
+`mini_reverse` → `mini_divmod` → `mini_parse_uint`.
 
-## Questions (answer in `NOTES.md`)
+## Questions
 
-1. What's the difference between what `cc hello.c` and `python hello.py`
-   do? What file exists after one that doesn't exist after the other?
-2. In `hello.c`, why was `-5 < 10` false? What rule did C apply, and how
+Short answers in `NOTES.md`: a line or two each, bullets are fine.
+⭐ = core. The others are optional; do them if they're interesting.
+
+1. `cc hello.c -o hello` produced a new file. What is in it, and why can the
+   chip run that file but not `hello.c` itself?
+2. ⭐ In `hello.c`, why was `-5 < 10` false? What rule did C apply, and how
    would you write the comparison so it's correct?
-3. Which sizes from `TODO(2)` are guaranteed by the C standard, and which
+3. ⭐ Which sizes from `TODO(2)` are guaranteed by the C standard, and which
    depend on the machine? Why do embedded programmers use `uint32_t` instead of `int`?
-4. Unsigned wrap-around is *defined* behaviour. Signed overflow is
+4. ⭐ Unsigned wrap-around is *defined* behaviour. Signed overflow is
    *undefined*. What is the compiler allowed to do with undefined behaviour?
    (Lesson 01 shows you an example.)
-5. In `broken_swap`, the address of `a` was different from `main`'s `a`.
-   What does that tell you about how arguments are passed?
-6. `sizeof xs` in `main` and in `how_big` printed different numbers. Why?
+5. ⭐ `sizeof xs` in `main` and in `how_big` printed different numbers. Why?
    What does this mean for every C function that takes an array?
-7. What would go wrong if `pyish.h` had no include guard and some file
-   included it twice? (Try it: add a second `#include "pyish.h"` to
-   `test_pyish.c`, remove the guard, run `make`, then put both back.)
-8. `py_parse_uint` returns a `bool` and writes the number through a pointer.
-   Compare that with Python's `int("4x2")`. Which one forces the caller to
-   think about the error?
+6. What would go wrong if `minilib.h` had no include guard and some file
+   included it twice? (Try it: add a second `#include "minilib.h"` to
+   `test_minilib.c`, remove the guard, run `make`, then put both back.)
+7. `mini_parse_uint` returns a `bool` and writes the number through a pointer.
+   Compare that with a function that throws an exception on bad input. Which
+   one forces the caller to think about the error?
 
 ## Stretch
 
 - Uncomment the last check in `test_parse_uint` and make it pass: detect
   overflow *before* it happens, without using a wider type.
-- Write `py_max` for `double` arrays. Does the code change? (C has no
+- Write `mini_max` for `double` arrays. Does the code change? (C has no
   generics. Lesson 02 shows how `qsort` gets around this with `void *`.)
 - Compile `types.c` with `make clean && make CFLAGS="-std=c11 -O2"` and
   compare the `INT_MAX + 1` line. Did anything change? Try `CC=gcc` on Linux.
-- Write `py_find(const char *s, char c)` that returns the index or `-1`.
+- Write `mini_find(const char *s, char c)` that returns the index or `-1`.
   Which return type do you choose, and why is that awkward? (Compare with
   `size_t` and the `-1 < 1u` result.)
 
@@ -160,9 +163,9 @@ or loop `i` from `0` to `n / 2` and compute the other index as `n - 1 - i`.
 
 <details><summary>Hint: TODO(4f), divmod</summary>
 
-C's `/` truncates towards zero and Python's `//` rounds down (towards minus
+C's `/` truncates towards zero; floor division rounds down (towards minus
 infinity). They agree whenever the remainder is 0 or has the same sign as
-`b`. When the remainder is non-zero and its sign differs from `b`'s, Python's
+`b`. When the remainder is non-zero and its sign differs from `b`'s, the floor
 quotient is one smaller and its remainder is `r + b`.
 </details>
 

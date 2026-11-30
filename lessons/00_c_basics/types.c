@@ -1,9 +1,9 @@
 /*
- * types.c: numbers in C are not Python numbers.
+ * types.c: numbers in C are fixed-size bit patterns.
  *
- * In Python an int is an arbitrary-precision object. In C an int is a fixed
- * number of bits in a register, and the rules for what happens at the edges
- * are different (and sometimes "undefined").
+ * An int is a fixed number of bits in a register, not an arbitrary-precision
+ * number. The rules for what happens at the edges are strict, and sometimes
+ * "undefined".
  *
  * BEFORE running: copy the "predict" table from the README into NOTES.md and
  * fill it in. Then:
@@ -28,11 +28,22 @@ static void sizes(void)
      *   short, long, long long, float, double, size_t, void *,
      *   int8_t, uint16_t, int32_t, uint64_t
      * Predict each one first. Which of them could be different on the Pico 2? */
+     SHOW_SIZE(short);
+     SHOW_SIZE(long);
+     SHOW_SIZE(long long);
+     SHOW_SIZE(float);
+     SHOW_SIZE(double);
+     SHOW_SIZE(size_t);
+     SHOW_SIZE(void *);
+     SHOW_SIZE(int8_t);
+     SHOW_SIZE(uint16_t);
+     SHOW_SIZE(int32_t);
+     SHOW_SIZE(uint64_t);
 }
 
 static void integer_division(void)
 {
-    printf("== division (compare with Python: 7 // 2, -7 // 2, -7 %% 2)\n");
+    printf("== division (C truncates towards zero)\n");
     printf("   7 / 2   = %d\n", 7 / 2);
     printf("  -7 / 2   = %d\n", -7 / 2);
     printf("  -7 %% 2   = %d\n", -7 % 2);     /* %% prints a literal % */
@@ -79,7 +90,7 @@ static void mixed_signedness(void)
 
 static void floats(void)
 {
-    printf("== floats are the same IEEE 754 doubles Python uses\n");
+    printf("== floats are IEEE 754, like almost every other language\n");
     printf("  0.1 + 0.2       = %.17f\n", 0.1 + 0.2);
     printf("  0.1f + 0.2f     = %.17f\n", 0.1f + 0.2f);   /* float, not double */
     printf("  (int)3.99       = %d\n", (int)3.99);

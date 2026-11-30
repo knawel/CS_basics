@@ -83,16 +83,19 @@ Write `Makefile` (start from an empty file) that meets **all** of these requirem
 
 Compare yours with `../common/host.mk` afterwards. You'll reuse these patterns in Phase 2.
 
-## Questions (answer in `NOTES.md`)
+## Questions
 
-1. After `-E`, where did `#include <stdio.h>` and `MATHX_VERSION` go?
+Short answers in `NOTES.md`: a line or two each, bullets are fine.
+⭐ = core. The others are optional; do them if they're interesting.
+
+1. ⭐ After `-E`, where did `#include <stdio.h>` and `MATHX_VERSION` go?
 2. In `mathx.o`, why is the call to `rotl` gone from `checksum` at `-O1`? Is `rotl` even in the symbol table?
-3. Fill in a table with columns *variable*, *section*, *in flash?*, *in RAM?* for every variable in `config.c` (including `device_name` **and** the string it points to).
+3. ⭐ Fill in a table with columns *variable*, *section*, *in flash?*, *in RAM?* for every variable in `config.c` (including `device_name` **and** the string it points to).
 4. `rx_buffer` is 4 KB. How much does it add to the `.elf`'s **flash** usage, and why?
 5. Why does `square()` have to be `static inline` in a header? What breaks if you drop `static`?
-6. Why did `mismatch.c` link? What does the linker know about types?
+6. ⭐ Why did `mismatch.c` link? What does the linker know about types?
 6b. `make arm` prints warnings like "`_write` is not implemented and will always fail". What is `nosys.specs`, and who would normally provide `_write`?
-7. Explain the `wait_ready` assembly at `-O2`. Why is that a correct optimisation as far as C is concerned?
+7. ⭐ Explain the `wait_ready` assembly at `-O2`. Why is that a correct optimisation as far as C is concerned?
 8. `volatile` is **not** enough to share a variable between an interrupt and the main loop in every case. Find a case where it isn't. (You'll meet this again in lesson 14.)
 
 ## Stretch

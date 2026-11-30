@@ -37,8 +37,11 @@ Output appears on the debug probe's serial port, as in lesson 13.
 
 ## Questions
 
-1. Name three things the SDK does at startup that your Phase 2 code didn't do.
-2. When would you still *not* use the SDK? (Think: bootloader, size, certification, learning.)
+Short answers in `NOTES.md`: a line or two each, bullets are fine.
+⭐ = core. The others are optional; do them if they're interesting.
+
+1. ⭐ Name three things the SDK does at startup that your Phase 2 code didn't do.
+2. ⭐ When would you still *not* use the SDK? (Think: bootloader, size, certification, learning.)
 3. The SDK's `printf` is not newlib's. Why did they write their own? (`pico_printf`)
 
 ## Stretch
