@@ -13,3 +13,11 @@
    | `-1 < 1u` | `True` | `False` | false |
    | `(int)-3.99` | `-3` | -3 | -3|
 
+
+Answers:
+
+1. Because hello.c is a human code and hello is bite code, which computer can read
+2. When it is uint, it is not -5,  but  big positive value
+3. int32_t is always 32/8 = 4 bytes. Any type with _t is garantied, but normal types are not (int, long, etc)
+4. Don't know
+5. It is not clear. It should be int, so `sizeof xs[0]` should give 4, and `sizeof xs` should give size of the pointer, right?
