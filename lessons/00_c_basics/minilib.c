@@ -11,22 +11,37 @@
 int mini_sum(const int *xs, size_t n)
 {
     /* TODO(4a) */
-    (void)xs; (void)n;
-    return 0;
+    int sum = 0;
+    for (int i=0; i<n; i++ ){
+        sum+=xs[i];
+    }
+    return sum;
 }
 
 size_t mini_argmax(const int *xs, size_t n)
 {
     /* TODO(4b) */
-    (void)xs; (void)n;
-    return 0;
+    int max_indx = 0;
+        for (int i=0; i<n; i++ ){
+        if (xs[i]>xs[max_indx]){
+            max_indx = i;
+        }
+    }
+    return max_indx;
 }
 
 void mini_reverse(int *xs, size_t n)
 {
     /* TODO(4c): two indexes walking towards each other.
      * Careful: size_t can't go below 0. What is n - 1 when n == 0? */
-    (void)xs; (void)n;
+     if (n>0){
+        int rev_xs[n];
+        for (int i=0; i<n; i++ ){
+            int x = xs[n-i];
+            xs[n-i] = xs[i];
+            xs[i] =x;
+        }
+     }
 }
 
 size_t mini_len(const char *s)
