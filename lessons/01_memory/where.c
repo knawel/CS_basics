@@ -42,6 +42,21 @@ int main(void)
      * Compilers accept it anyway. Do it, then answer question Q3.
      */
 
+    printf("data:global_init\t%p\n", (void *)&global_init);
+    printf("bss:global_zero\t%p\n", (void *)&global_zero);
+    printf("data:file_static\t%p\n", (void *)&file_static);
+    printf("rodata:global_const\t%p\n", (void *)&global_const);
+    printf("stack:local\t%p\n", (void *)&local);
+    printf("data:local_static\t%p\n", (void *)&local_static);
+    printf("heap:heap\t%p\n", (void *)heap);
+    printf("heap:heap2\t%p\n", (void *)heap2);
+    printf("stack:&heap\t%p\n", (void *)&heap);
+    printf("rodata:literal\t%p\n", (void *)literal);
+    printf("text:some_function\t%p\n", (void *)some_function);
+    printf("text:main\t%p\n", (void *)main);
+
+
+
     deeper(0);
 
     free(heap);
