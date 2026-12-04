@@ -90,7 +90,7 @@ Shared code lives in:
 
 ## Progress
 
-- [ ] 00 C basics
+- [x] 00 C basics
 - [ ] 01 memory
 - [ ] 02 structs
 - [ ] 03 bits

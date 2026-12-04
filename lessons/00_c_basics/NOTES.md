@@ -16,8 +16,8 @@
 
 Answers:
 
-1. Because hello.c is a human code and hello is bite code, which computer can read
-2. When it is uint, it is not -5,  but  big positive value
-3. int32_t is always 32/8 = 4 bytes. Any type with _t is garantied, but normal types are not (int, long, etc)
-4. Don't know
+1. Because hello.c is a human code and hello is machine, which computer can read
+2. When it is uint, it is not -5. According to wraparound rule, it will be 2^32-5 = 4 294 967 296. Fix: use int, not uint
+3. int32_t is always 32 bites. Any type with int{}_t is garantied, also char is always 1 byte. But other types are not (int, long, etc). In embedded development it is important sometimes to have certain size of bits (like in data transwer protocols), so "_t" types are used.
+4. There is no grarantied results for undefined behabviour. For x_positive_max int it might be x_positive_max +1 =(1-)*x_positive_max -1.
 5. It is not clear. It should be int, so `sizeof xs[0]` should give 4, and `sizeof xs` should give size of the pointer, right?
